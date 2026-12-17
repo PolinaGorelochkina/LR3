@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}">Книга</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main class="container narrow">
+    <header class="topbar">
+        <div><p class="eyebrow">Каталог библиотеки</p><h1 th:text="${pageTitle}"></h1></div>
+        <a class="button" th:href="@{/books}">К списку</a>
+    </header>
+    <section class="panel">
+        <form class="book-form" th:action="${formAction}" th:object="${bookForm}" method="post">
+            <label for="title">Название книги</label>
+            <input id="title" type="text" th:field="*{title}" maxlength="200" required>
+            <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+
+            <label for="publishedYear">Год издания</label>
+            <input id="publishedYear" type="number" th:field="*{publishedYear}" min="0" max="2100">
+            <p class="field-error" th:if="${#fields.hasErrors('publishedYear')}" th:errors="*{publishedYear}"></p>
+
+            <label for="authorId">Автор</label>
+            <select id="authorId" th:field="*{authorId}" required>
+                <option value="">Выберите автора</option>
+                <option th:each="author : ${authors}" th:value="${author.id}" th:text="${author.name}"></option>
+            </select>
+            <p class="field-error" th:if="${#fields.hasErrors('authorId')}" th:errors="*{authorId}"></p>
+
+            <div class="form-actions">
+                <button class="button primary" type="submit">Сохранить</button>
+                <a class="button" th:href="@{/books}">Отмена</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

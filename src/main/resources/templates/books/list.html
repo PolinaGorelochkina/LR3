@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог книг</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main class="container">
+    <header class="topbar">
+        <div><p class="eyebrow">Практическая работа №2 · Spring MVC</p><h1>Каталог книг</h1></div>
+        <a class="button primary" th:href="@{/books/new}">Добавить книгу</a>
+    </header>
+
+    <p class="notice" th:if="${notice}" th:text="${notice}"></p>
+
+    <section class="panel">
+        <div class="section-heading"><div><h2>Книги</h2><p>Записи из базы PostgreSQL</p></div></div>
+        <div class="table-wrap" th:if="${!books.isEmpty()}">
+            <table>
+                <thead><tr><th>Название</th><th>Год</th><th>Автор</th><th>Действия</th></tr></thead>
+                <tbody>
+                <tr th:each="book : ${books}">
+                    <td class="book-title" th:text="${book.title}"></td>
+                    <td th:text="${book.publishedYear != null ? book.publishedYear : '—'}"></td>
+                    <td th:text="${book.author.name}"></td>
+                    <td class="actions">
+                        <a class="button small" th:href="@{/books/{id}/edit(id=${book.id})}">Изменить</a>
+                        <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post"
+                              onsubmit="return confirm('Удалить книгу?')">
+                            <button class="button small danger" type="submit">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="empty" th:if="${books.isEmpty()}"><h3>Пока нет книг</h3><p>Добавьте первую запись в каталог.</p></div>
+    </section>
+    <footer>Данные хранятся в PostgreSQL, доступ к ним выполняет слой Spring Data JPA.</footer>
+</main>
+</body>
+</html>
